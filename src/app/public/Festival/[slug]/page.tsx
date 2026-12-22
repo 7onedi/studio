@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Button } from "@/app/public/components/Button";
 import { SvgIcon } from "@/app/public/components/SvgIcon";
 import { getParentProject } from '@lib/getProjects';
-import { FestivalTranslatedTitle, FestivalTranslatedBody } from './FestivalTranslated';
+import { FestivalTranslatedTitle, FestivalTranslatedBody, FestivalTranslatedContributors } from './FestivalTranslated';
 
 import FestivalContributors from "@blocks/FestivalContributors";
 interface FestivalPageProps {
@@ -125,13 +125,7 @@ export default async function FestivalPage({ params }: FestivalPageProps) {
       </div> */}
 
       {/* Карточки учасників */}
-      <div>
-        {Array.isArray(child.body?.contributors) && child.body.contributors.length > 0 && (
-          <div className="mt-4 lg:mt-48">
-            <FestivalContributors reviews={child.body.contributors} />
-          </div>
-        )}
-      </div>
+<FestivalTranslatedContributors child={child} />
 
       <div className="my-8">
         <BlogSlider 
