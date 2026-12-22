@@ -159,7 +159,7 @@ export default function ChildProjectFormDialog({
   const [parentZoom, setParentZoom] = useState<number | null>(null);
   const [loadingSubs, setLoadingSubs]     = useState(false);
   const [loadingParents, setLoadingParents] = useState(false);
-  const [contributors, setContributors] = useState<Contributor[]>([]);
+  const [contributors, setContributors] = useState<Record<string, Contributor[]>>({});
 
   const [langTab, setLangTab] = useState('EN');
   const [title, setTitle] = useState('');
@@ -255,7 +255,13 @@ export default function ChildProjectFormDialog({
     setImageBase64(null);
     setLogoBase64(null);
     setZoom((fullData?.body as any)?.zoom ?? (initial?.body as any)?.zoom ?? false);
-    setContributors((fullData?.body as any)?.contributors ?? (initial?.body as any)?.contributors ?? []);
+    setContributors({
+   UK: (fullData?.body as any)?.contributors ?? (initial?.body as any)?.contributors ?? [],
+   EN: (fullData?.body_en as any)?.contributors ?? [],
+   PL: (fullData?.body_pl as any)?.contributors ?? [],
+   LT: (fullData?.body_lt as any)?.contributors ?? [],
+   RO: (fullData?.body_ro as any)?.contributors ?? [],
+});
     setError('');
     setImageBase64(null);
     setLogoBase64(null);
@@ -419,10 +425,10 @@ export default function ChildProjectFormDialog({
         title_pl: title_pl || null,
         title_lt: title_lt || null,
         title_ro: title_ro || null,
-        body_en: content_en ?? { blocks: [] },
-        body_pl: content_pl ?? { blocks: [] },
-        body_lt: content_lt ?? { blocks: [] },
-        body_ro: content_ro ?? { blocks: [] },
+        body_en: { ...(content_en as any ?? { blocks: [] }), contributors: contributors.EN ?? [] },
+        body_pl: { ...(content_pl as any ?? { blocks: [] }), contributors: contributors.PL ?? [] },
+        body_lt: { ...(content_lt as any ?? { blocks: [] }), contributors: contributors.LT ?? [] },
+        body_ro: { ...(content_ro as any ?? { blocks: [] }), contributors: contributors.RO ?? [] },
         ...(selectedCategoryName !== 'Youthinsight' && {
           lang,
         }),
@@ -431,7 +437,7 @@ export default function ChildProjectFormDialog({
         parentId:      Number(parentId),
         body: {
           ...(content as any ?? { blocks: [] }),
-          contributors,
+          contributors: contributors.UK ?? [],
           zoom,
           ...(selectedCategoryName === 'Youthinsight' && {
             city: lang,
@@ -611,6 +617,12 @@ export default function ChildProjectFormDialog({
                         : <ReactEditor key={l.code} onChange={bm.set} holderId={`editorjs-${l.code.toLowerCase()}`} />
                     )}
                   </Box>
+                  <Box mt={2}>
+                    <ContributorsList
+                      contributors={contributors[l.code] ?? []}
+                      onChange={(list) => setContributors((prev) => ({ ...prev, [l.code]: list }))}
+                    />
+                  </Box>
                 </Box>
               );
             })}
@@ -630,11 +642,6 @@ export default function ChildProjectFormDialog({
                 </MenuItem>
             ))}
           </TextField>
-
-          <ContributorsList
-            contributors={contributors}
-            onChange={setContributors}
-          />
 
           <Divider />
 
