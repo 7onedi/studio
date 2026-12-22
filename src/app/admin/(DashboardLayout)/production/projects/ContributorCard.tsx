@@ -2,9 +2,10 @@
 
 import { useState } from 'react';
 import {
-  Box, TextField, Stack, Typography, IconButton, Button,
+  Box, TextField, Stack, Typography, IconButton, Button, Collapse,
 } from '@mui/material';
-import { IconTrash } from '@tabler/icons-react';
+import { IconTrash, IconChevronDown } from '@tabler/icons-react';
+import MediaPickerDialog, { MediaItem } from '../../components/Mediapickerdialog';
 
 export interface Contributor {
   name: string;
@@ -32,25 +33,29 @@ export default function ContributorCard({ contributor, index, onChange, onRemove
   const updateLink = (field: keyof Contributor['links'], val: string) =>
     onChange(index, { ...contributor, links: { ...contributor.links, [field]: val } });
 
-  const handleImageUpload = async (file: File) => {
-    const fd = new FormData();
-    fd.append('file', file);
-    const res = await fetch('/api/media', { method: 'POST', body: fd, credentials: 'include' });
-    if (!res.ok) return;
-    const data = await res.json();
-    update('profileImg', data.url);
-  };
+  const [pickerOpen, setPickerOpen] = useState(false);
+
+  const [expanded, setExpanded] = useState(() => !contributor.name);
 
   return (
     <Box sx={{ border: '1px solid', borderColor: 'grey.200', borderRadius: 2, p: 2 }}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
-        <Typography variant="subtitle2" fontWeight={600}>Учасник {index + 1}</Typography>
-        <IconButton size="small" color="error" onClick={() => onRemove(index)}>
+      <Stack
+        direction="row" justifyContent="space-between" alignItems="center"
+        onClick={() => setExpanded((v) => !v)}
+        sx={{ cursor: 'pointer' }}
+      >
+        <Stack direction="row" spacing={1} alignItems="center">
+          <IconChevronDown size={16} style={{ transform: expanded ? 'rotate(180deg)' : 'none' }} />
+          <Typography variant="subtitle2" fontWeight={600}>
+            {contributor.name || `Contributor ${index + 1}`}
+          </Typography>
+        </Stack>
+        <IconButton size="small" color="error" onClick={(e) => { e.stopPropagation(); onRemove(index); }}>
           <IconTrash size={16} />
         </IconButton>
       </Stack>
-
-      <Stack spacing={2}>
+      <Collapse in={expanded}>
+      <Stack spacing={2} mt={2}>
         {/* Фото */}
         <Box>
           <Typography variant="body2" color="text.secondary" mb={1}>Profile Image</Typography>
@@ -62,32 +67,28 @@ export default function ContributorCard({ contributor, index, onChange, onRemove
                 sx={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover' }}
               />
             )}
-            <Button variant="outlined" size="small" component="label">
-              Завантажити
-              <input
-                type="file"
-                accept="image/*"
-                hidden
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) handleImageUpload(file);
-                  e.target.value = '';
-                }}
-              />
+            <Button variant="outlined" size="small" onClick={() => setPickerOpen(true)}>
+              {contributor.profileImg ? 'Change' : 'Select'}
             </Button>
+            <MediaPickerDialog
+              open={pickerOpen}
+              onClose={() => setPickerOpen(false)}
+              selected={null}
+              onSelect={(item: MediaItem) => update('profileImg', item.url)}
+            />
           </Stack>
         </Box>
 
         <TextField
-          label="Ім'я" value={contributor.name} size="small" fullWidth
+          label="Name" value={contributor.name} size="small" fullWidth
           onChange={(e) => update('name', e.target.value)}
         />
         <TextField
-          label="Посада / роль" value={contributor.title} size="small" fullWidth
+          label="Position / Role" value={contributor.title} size="small" fullWidth
           onChange={(e) => update('title', e.target.value)}
         />
         <TextField
-          label="Опис" value={contributor.text} size="small" fullWidth multiline minRows={2}
+          label="Description" value={contributor.text} size="small" fullWidth multiline minRows={2}
           onChange={(e) => update('text', e.target.value)}
         />
 
@@ -108,6 +109,7 @@ export default function ContributorCard({ contributor, index, onChange, onRemove
           />
         </Stack>
       </Stack>
+      </Collapse>
     </Box>
   );
 }
