@@ -15,7 +15,8 @@ export function MfkTranslatedTitle({ child }: { child: any }) {
 
 export function MfkTranslatedBody({ child }: { child: any }) {
   const { locale } = useLanguage();
-  const body = getLocalized(child, 'body', locale);
+  const own = locale === 'uk' ? child.body : child[`body_${locale}`];
+  const body = own?.blocks?.length ? own : child.body_en;
 
   if (!body?.blocks?.length) return null;
 
