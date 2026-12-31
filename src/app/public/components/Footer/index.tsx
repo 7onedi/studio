@@ -17,7 +17,7 @@ interface DonorFromApi {
 
 
 export const contactButtons = [
-  {name: "youth.studio.vin@gmail.com", link: "https://mail.google.com/mail/u/0/?view=cm&fs=1&to=youth.studio.vin@gmail.com"},
+  {name: "info@studio.pangeya.org.ua", link: "https://mail.google.com/mail/u/0/?view=cm&fs=1&to=info@studio.pangeya.org.ua"},
   {name: "+380976402756", link: "tel:+380976402756"},
   {name:"pangeya.org.ua", link:"https://pangeya.org.ua/"},
 ] as const;
@@ -74,7 +74,7 @@ const pathname = usePathname();
                   pathname === navButton.link ? (
                     <span
                       key={i}
-                      className="py-2 lg:mb-6 lg:pb-2 block text-main-amarant cursor-default"
+                      className="py-2 lg:mb-6 lg:pb-2 block w-fit text-main-amarant cursor-default"
                     >
                       {navButton.name}
                     </span>
@@ -82,7 +82,7 @@ const pathname = usePathname();
                     <Link
                       key={i}
                       href={navButton.link}
-                      className="py-2 lg:mb-6 lg:pb-2 block hover:text-main-amarant duration-200"
+                      className="py-2 lg:mb-6 lg:pb-2 block w-fit w-fit hover:text-main-amarant duration-200"
                     >
                       {navButton.name}
                     </Link>
@@ -91,7 +91,7 @@ const pathname = usePathname();
                   <button
                     key={i}
                     onClick={() => scrollToSection(navButton.anchor)}
-                    className="py-2 lg:mb-6 lg:pb-2 block hover:text-main-amarant duration-200"
+                    className="py-2 lg:mb-6 lg:pb-2 block w-fit hover:text-main-amarant duration-200"
                   >
                     {navButton.name}
                   </button>
@@ -104,7 +104,7 @@ const pathname = usePathname();
                   key={idx}
                   href={contactButton.link}
                   target="_blank"
-                  className={`py-2 lg:mb-6 lg:pb-2 block hover:text-main-amarant duration-200 ${
+                  className={`py-2 lg:mb-6 lg:pb-2 block w-fit hover:text-main-amarant duration-200 ${
                     !contactButton.link.startsWith("/") ? "underline" : ""
                   }`}
                 >

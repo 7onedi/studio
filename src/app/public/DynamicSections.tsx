@@ -16,7 +16,7 @@ export default function DynamicSections() {
         <PartnerSlider />
       </div>
       <Categories />
-      <div className='lg:px-6 lg:mt-10 py-10 lg:py-16'>
+      <div className='lg:mt-10 py-10 lg:py-16'>
         <BlogSlider />
       </div>
       <div id="places" className="lg:py-10 relative h-[550px] lg:h-[700px] w-full">
