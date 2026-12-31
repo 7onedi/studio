@@ -151,10 +151,6 @@ const pathname = usePathname();
               </div>
             )}
           </div>
-
-          <div className="py-6">
-            <span className="text-main-text">{t("copyright")}</span>
-          </div>
         </div>
       </div>
 
