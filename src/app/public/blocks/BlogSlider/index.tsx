@@ -45,14 +45,16 @@ async function fetchSliderArticles(categoryId?: string, subcategoryId?: string):
     categoryId: categoryId ?? "",
     subcategoryId: subcategoryId ?? "",
   });
+
+  // на головній просимо тільки статті каруселі
+  if (!categoryId) params.set("slider", "SLIDER_2");
+
   const res = await fetch(`${BASE_URL}/api/articles/search?${params}`);
   if (!res.ok) return [];
   const data = await res.json().catch(() => null);
-  const all = Array.isArray(data?.data) ? data.data : [];
-  return categoryId
-    ? all
-    : all.filter((a: any) => a.slider === "SLIDER_2");
+  return Array.isArray(data?.data) ? data.data : [];
 }
+
 
 // ─── Arrow ────────────────────────────────────────────────────────────────────
 
@@ -138,7 +140,7 @@ export default function BlogSlider({ categoryId, excludeSlug, subcategoryId }: {
   if (!loading && articles.length === 0) return null;
 
   return (
-    <div className="mx-auto w-full">
+    <div className="mx-auto w-full lg:px-6">
       <div className="relative">
         {/* ── DESKTOP ── */}
         <div className="relative hidden lg:block">
